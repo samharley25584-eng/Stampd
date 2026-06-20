@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stampd — UK Invoicing Made Simple</title>
+  <meta name="description" content="Stampd lets UK micro-businesses and sole traders create, send, and track professional invoices in under 30 seconds — with automatic VAT calculation.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%231a237e'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='white' font-family='serif'%3E£%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script type="module" src="/src/app.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" data-nav="home">
+        <span class="nav-logo-icon">£</span>
+        <span class="nav-logo-text">Stampd</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-nav="features">Features</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#app" class="nav-cta" data-nav="app">Start Invoicing</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE: HOME ===== -->
+  <section class="page active" id="page-home">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🇬🇧 UK VAT Made Simple</div>
+        <h1 class="hero-title">Invoices that <span class="text-accent">get you paid</span></h1>
+        <p class="hero-subtitle">Create, send, and track professional UK-compliant invoices in under 30 seconds. No spreadsheets. No clunky software. Just you and your money.</p>
+        <div class="hero-actions">
+          <a href="#app" class="btn btn-primary btn-lg" data-nav="app">Start Invoicing Free →</a>
+          <a href="#pricing" class="btn btn-outline btn-lg" data-nav="pricing">See Pricing</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">30s</span>
+            <span class="hero-stat-label">To create an invoice</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">UK</span>
+            <span class="hero-stat-label">VAT &amp; MTD compliant</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">£0</span>
+            <span class="hero-stat-label">To get started</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="section-title">Everything you need to invoice</h2>
+        <p class="section-subtitle">Designed for UK sole traders, freelancers, and micro-businesses.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>30-Second Invoicing</h3>
+            <p>Fill in client details, add line items, and your invoice is ready. Auto-calculated VAT and totals.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🇬🇧</div>
+            <h3>UK VAT Compliant</h3>
+            <p>Automatic VAT at 20%, 5%, or 0%. Includes your VAT number, unique invoice numbers, and payment terms.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>PDF Downloads</h3>
+            <p>Download professional PDF invoices ready to email or print. Your branding, your style.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Track Everything</h3>
+            <p>See all your invoices in one place. Filter by status: draft, sent, or paid.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔗</div>
+            <h3>Shareable Links</h3>
+            <p>Share a link or print-friendly view so your clients can see and pay instantly.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💷</div>
+            <h3>Stripe Payments</h3>
+            <p>Add payment links to your invoices so clients can pay by card. 2.9% + 20p per transaction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <h2 class="section-title">Simple, transparent pricing</h2>
+        <p class="section-subtitle">No hidden fees. No contracts. Cancel anytime.</p>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3>Pay As You Go</h3>
+              <p class="pricing-price"><span class="pricing-currency">£</span>1.50</p>
+              <p class="pricing-period">per invoice sent</p>
+            </div>
+            <ul class="pricing-features">
+              <li>✓ Professional UK invoices</li>
+              <li>✓ Automatic VAT calculation</li>
+              <li>✓ PDF download</li>
+              <li>✓ Invoice history</li>
+              <li>✗ CSV export</li>
+              <li>✗ Multi-currency</li>
+            </ul>
+            <a href="#app" class="btn btn-outline btn-full" data-nav="app">Get Started</a>
+          </div>
+          <div class="pricing-card pricing-card-featured">
+            <div class="pricing-badge">Most Popular</div>
+            <div class="pricing-header">
+              <h3>Unlimited</h3>
+              <p class="pricing-price"><span class="pricing-currency">£</span>9</p>
+              <p class="pricing-period">per month</p>
+            </div>
+            <ul class="pricing-features">
+              <li>✓ Professional UK invoices</li>
+              <li>✓ Automatic VAT calculation</li>
+              <li>✓ PDF download</li>
+              <li>✓ Invoice history</li>
+              <li>✓ CSV export</li>
+              <li>✓ Multi-currency support</li>
+            </ul>
+            <a href="#app" class="btn btn-primary btn-full" data-nav="app">Start Free Trial</a>
+          </div>
+        </div>
+        <p class="pricing-note">Stripe payment processing: 2.9% + 20p per transaction (standard Stripe fee).</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="footer-logo">£ Stampd</span>
+            <p>UK invoicing for micro-businesses.</p>
+          </div>
+          <div class="footer-links">
+            <a href="#features" data-nav="features">Features</a>
+            <a href="#pricing" data-nav="pricing">Pricing</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Stampd. Made for UK sole traders and micro-businesses.</p>
+        </div>
+      </div>
+    </footer>
+
+  </section>
+
+  <!-- ===== PAGE: APP ===== -->
+  <section class="page" id="page-app">
+    <div class="app-container">
+
+      <!-- App Header -->
+      <header class="app-header">
+        <div class="app-header-inner">
+          <a href="#" class="nav-logo" data-nav="home">
+            <span class="nav-logo-icon">£</span>
+            <span class="nav-logo-text">Stampd</span>
+          </a>
+          <nav class="app-tabs" id="appTabs">
+            <button class="app-tab active" data-tab="new">New Invoice</button>
+            <button class="app-tab" data-tab="history">History</button>
+          </nav>
+          <a href="#" class="btn btn-sm btn-outline" data-nav="home">Back to Home</a>
+        </div>
+      </header>
+
+      <!-- Tab: New Invoice -->
+      <div class="app-tab-content active" id="tab-new">
+
+        <!-- Business Details (collapsible) -->
+        <details class="app-section" open>
+          <summary class="app-section-title">Your Business Details</summary>
+          <div class="app-section-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="yourName">Your Name / Business Name</label>
+                <input type="text" id="yourName" class="form-input" placeholder="e.g. Jane Smith Trading">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="yourAddress">Business Address</label>
+                <textarea id="yourAddress" class="form-input form-textarea" rows="2" placeholder="123 High Street, London, SW1A 1AA"></textarea>
+              </div>
+            </div>
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label for="yourEmail">Email</label>
+                <input type="email" id="yourEmail" class="form-input" placeholder="jane@example.com">
+              </div>
+              <div class="form-group">
+                <label for="yourVat">VAT Number (optional)</label>
+                <input type="text" id="yourVat" class="form-input" placeholder="GB123456789">
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Client Details -->
+        <details class="app-section" open>
+          <summary class="app-section-title">Client Details</summary>
+          <div class="app-section-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Client Name / Business Name</label>
+                <input type="text" id="clientName" class="form-input" placeholder="e.g. Acme Corp Ltd" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientAddress">Client Address</label>
+                <textarea id="clientAddress" class="form-input form-textarea" rows="2" placeholder="456 Business Park, Manchester, M1 1AA"></textarea>
+              </div>
+            </div>
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label for="clientEmail">Client Email</label>
+                <input type="email" id="clientEmail" class="form-input" placeholder="billing@acme.com">
+              </div>
+              <div class="form-group">
+                <label for="clientVat">Client VAT Number (optional)</label>
+                <input type="text" id="clientVat" class="form-input" placeholder="GB987654321">
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Invoice Details -->
+        <details class="app-section" open>
+          <summary class="app-section-title">Invoice Details</summary>
+          <div class="app-section-body">
+            <div class="form-row form-row-3">
+              <div class="form-group">
+                <label for="invoiceNumber">Invoice Number</label>
+                <input type="text" id="invoiceNumber" class="form-input" placeholder="INV-0001" readonly>
+              </div>
+              <div class="form-group">
+                <label for="invoiceDate">Invoice Date</label>
+                <input type="date" id="invoiceDate" class="form-input">
+              </div>
+              <div class="form-group">
+                <label for="dueDate">Payment Due Date</label>
+                <input type="date" id="dueDate" class="form-input">
+              </div>
+            </div>
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label for="vatRate">VAT Rate</label>
+                <select id="vatRate" class="form-input">
+                  <option value="20">20% (Standard)</option>
+                  <option value="5">5% (Reduced)</option>
+                  <option value="0">0% (Zero-rated)</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="form-group" id="customVatGroup" style="display:none">
+                <label for="customVat">Custom VAT %</label>
+                <input type="number" id="customVat" class="form-input" min="0" max="100" step="0.01" placeholder="e.g. 12.5">
+              </div>
+              <div class="form-group">
+                <label for="currency">Currency</label>
+                <select id="currency" class="form-input">
+                  <option value="GBP">GBP (£)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="USD">USD ($)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Line Items -->
+        <details class="app-section" open>
+          <summary class="app-section-title">Line Items</summary>
+          <div class="app-section-body">
+            <div class="table-wrap">
+              <table class="items-table" id="itemsTable">
+                <thead>
+                  <tr>
+                    <th class="col-desc">Description</th>
+                    <th class="col-qty">Qty</th>
+                    <th class="col-price">Unit Price</th>
+                    <th class="col-total">Total</th>
+                    <th class="col-action"></th>
+                  </tr>
+                </thead>
+                <tbody id="itemsBody">
+                  <!-- rows inserted by JS -->
+                </tbody>
+              </table>
+            </div>
+            <button class="btn btn-sm btn-outline" id="addItemBtn">+ Add Item</button>
+
+            <!-- Totals -->
+            <div class="totals">
+              <div class="totals-row">
+                <span>Subtotal</span>
+                <span id="subtotal">£0.00</span>
+              </div>
+              <div class="totals-row">
+                <span>VAT (<span id="vatLabel">20</span>%)</span>
+                <span id="vatAmount">£0.00</span>
+              </div>
+              <div class="totals-row totals-row-final">
+                <span>Total</span>
+                <span id="total">£0.00</span>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="invoiceNotes">Notes / Payment Terms</label>
+                <textarea id="invoiceNotes" class="form-input form-textarea" rows="2" placeholder="Payment due within 30 days. Bank transfer to: Sort Code 12-34-56, Account 12345678"></textarea>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Actions -->
+        <div class="app-actions">
+          <button class="btn btn-primary btn-lg" id="saveInvoiceBtn">💾 Save as Draft</button>
+          <button class="btn btn-accent btn-lg" id="sendInvoiceBtn">📤 Mark as Sent &amp; Download PDF</button>
+          <button class="btn btn-outline btn-lg" id="previewInvoiceBtn">👁️ Preview</button>
+        </div>
+        <p class="app-actions-note" id="appStatus"></p>
+      </div>
+
+      <!-- Tab: History -->
+      <div class="app-tab-content" id="tab-history">
+        <div class="app-section">
+          <div class="app-section-header">
+            <h2 class="app-section-title">Invoice History</h2>
+            <div class="history-filters">
+              <select id="statusFilter" class="form-input form-input-sm">
+                <option value="all">All Status</option>
+                <option value="draft">Draft</option>
+                <option value="sent">Sent</option>
+                <option value="paid">Paid</option>
+              </select>
+              <button class="btn btn-sm btn-outline" id="exportCsvBtn">📥 Export CSV</button>
+            </div>
+          </div>
+          <div class="app-section-body">
+            <div class="table-wrap">
+              <table class="items-table" id="historyTable">
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Client</th>
+                    <th>Date</th>
+                    <th>Due</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="historyBody">
+                  <!-- populated by JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="emptyHistory">
+              <div class="empty-icon">📋</div>
+              <h3>No invoices yet</h3>
+              <p>Create your first invoice and it will appear here.</p>
+              <a href="#app" class="btn btn-primary" data-tab="new">Create Invoice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Invoice Preview</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="previewContent">
+        <!-- rendered preview -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="modalDownloadPdf">Download PDF</button>
+        <button class="btn btn-outline" id="modalPrint">Print</button>
+        <button class="btn btn-outline" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

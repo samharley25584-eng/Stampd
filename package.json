@@ -1,0 +1,14 @@
+{
+  "name": "stampd",
+  "version": "1.0.0",
+  "description": "Stampd — UK invoicing for micro-businesses. Create, send, and track professional invoices in under 30 seconds.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
